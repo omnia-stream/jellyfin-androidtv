@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Omnia (D-048): the website's background glow, radial-gradient(at 50% 38%, #9C1D1E, #720F12 45%, #4E0608), 16:9. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="480dp"
+    android:height="270dp"
+    android:viewportWidth="480"
+    android:viewportHeight="270">
+    <path android:pathData="M0,0h480v270h-480z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="240" android:centerY="103" android:gradientRadius="300">
+                <item android:offset="0" android:color="#FF9C1D1E" />
+                <item android:offset="0.45" android:color="#FF720F12" />
+                <item android:offset="1" android:color="#FF4E0608" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

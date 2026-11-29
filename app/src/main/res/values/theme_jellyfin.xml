@@ -1,19 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <!-- Omnia (D-048): default theme recoloured with Omnia maroon, cream and gold. -->
     <style name="Theme.Jellyfin" parent="@style/Theme.AppCompat.Leanback">
         <!-- Colors -->
-        <item name="android:colorPrimary">@color/grey</item>
-        <item name="android:colorPrimaryDark">@color/grey</item>
-        <item name="android:colorAccent">@color/jellyfin_blue</item>
+        <item name="android:colorPrimary">@color/omnia_maroon</item>
+        <item name="android:colorPrimaryDark">@color/omnia_maroon_deep</item>
+        <item name="android:colorAccent">@color/omnia_gold</item>
         <!-- Background resource or color -->
         <item name="android:windowBackground">@android:color/transparent</item>
-        <item name="defaultBackground">@color/not_quite_black</item>
+        <item name="defaultBackground">@drawable/omnia_background</item>
         <!-- Background color for CardViews -->
         <item name="cardImageBackground">@color/grey</item>
         <item name="cardViewBackground">@android:color/transparent</item>
         <!-- Search FAB color -->
-        <item name="defaultSearchColor">@color/jellyfin_blue</item>
+        <item name="defaultSearchColor">@color/omnia_gold</item>
         <!-- Default (non-active) button color -->
         <item name="android:colorButtonNormal">@color/grey</item>
         <item name="buttonDefaultNormalBackground">@color/button_default_normal_background</item>
@@ -29,8 +30,8 @@
 
         <!-- Progress Bar -->
         <item name="progressBackground">@color/grey_transparent</item>
-        <item name="progressPrimary">@color/jellyfin_blue</item>
-        <item name="progressSecondary">@color/jellyfin_purple</item>
+        <item name="progressPrimary">@color/omnia_gold</item>
+        <item name="progressSecondary">@color/omnia_cream_soft</item>
 
         <!-- Custom Styles for Elements -->
         <item name="android:datePickerStyle">@style/DatePickerCustom</item>
@@ -51,7 +52,7 @@
 
         <!-- Control icons -->
         <item name="controlIconBackground">@color/button_default_normal_background</item>
-        <item name="controlIconForegroundActive">@color/jellyfin_blue</item>
+        <item name="controlIconForegroundActive">@color/omnia_gold</item>
         <item name="controlIconForegroundInactive">@color/button_default_highlight_background</item>
 
         <!-- QR drawables -->

@@ -130,7 +130,8 @@ class StartupActivity : FragmentActivity() {
 
 				val server = startupViewModel.getLastServer()
 				if (server != null) showServer(server.id)
-				else showServerSelection()
+				// Omnia (D-048): first run signs in with Omnia (a code to approve on the phone), not a server address.
+				else showOmniaSignIn()
 			}
 		}.launchIn(lifecycleScope)
 
@@ -205,6 +206,10 @@ class StartupActivity : FragmentActivity() {
 				putString(ServerFragment.ARG_SERVER_ID, id.toString())
 			}
 		)
+	}
+
+	private fun showOmniaSignIn() = supportFragmentManager.commit {
+		replace<com.omniastream.tv.OmniaTvSignInFragment>(R.id.content_view)
 	}
 
 	private fun showServerSelection() = supportFragmentManager.commit {

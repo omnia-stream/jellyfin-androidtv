@@ -5,6 +5,9 @@ plugins {
 	alias(libs.plugins.kotlin.serialization)
 }
 
+// Omnia (D-048)
+val OMNIA_APP_ID = "com.omniastream.app"
+
 android {
 	namespace = "org.jellyfin.androidtv"
 	compileSdk = libs.versions.android.compileSdk.get().toInt()
@@ -13,8 +16,9 @@ android {
 		minSdk = libs.versions.android.minSdk.get().toInt()
 		targetSdk = libs.versions.android.targetSdk.get().toInt()
 
-		// Release version
-		applicationId = namespace
+		// Omnia (D-048): own package name, the same as the phone app (one Play listing with a TV track). The Kotlin
+		// namespace stays upstream's for easy merging.
+		applicationId = OMNIA_APP_ID
 		versionName = project.getVersionName()
 		versionCode = getVersionCode(versionName!!)
 	}
@@ -58,14 +62,15 @@ android {
 			proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
 
 			// Set package names used in various XML files
-			resValue("string", "app_id", namespace!!)
-			resValue("string", "app_search_suggest_authority", "${namespace}.content")
-			resValue("string", "app_search_suggest_intent_data", "content://${namespace}.content/intent")
+			resValue("string", "app_id", OMNIA_APP_ID)
+			resValue("string", "app_search_suggest_authority", "${OMNIA_APP_ID}.content")
+			resValue("string", "app_search_suggest_intent_data", "content://${OMNIA_APP_ID}.content/intent")
 
 			// Set flavored application name
 			resValue("string", "app_name", "@string/app_name_release")
 
 			buildConfigField("boolean", "DEVELOPMENT", "false")
+			buildConfigField("String", "OMNIA_URL", "\"https://omniastream.com\"")
 
 			signingConfig = signingConfigs.findByName("release")
 		}
@@ -75,9 +80,13 @@ android {
 			applicationIdSuffix = ".debug"
 
 			// Set package names used in various XML files
-			resValue("string", "app_id", namespace + applicationIdSuffix)
-			resValue("string", "app_search_suggest_authority", "${namespace + applicationIdSuffix}.content")
-			resValue("string", "app_search_suggest_intent_data", "content://${namespace + applicationIdSuffix}.content/intent")
+			resValue("string", "app_id", OMNIA_APP_ID + applicationIdSuffix)
+			resValue("string", "app_search_suggest_authority", "${OMNIA_APP_ID + applicationIdSuffix}.content")
+			resValue("string", "app_search_suggest_intent_data", "content://${OMNIA_APP_ID + applicationIdSuffix}.content/intent")
+
+			// Stage A by default (the emulator reaches the PC's localhost as 10.0.2.2); override with -Pomnia.url=...
+			val omniaUrl = findProperty("omnia.url")?.toString() ?: "http://10.0.2.2:5173"
+			buildConfigField("String", "OMNIA_URL", "\"$omniaUrl\"")
 
 			// Set flavored application name
 			resValue("string", "app_name", "@string/app_name_debug")
