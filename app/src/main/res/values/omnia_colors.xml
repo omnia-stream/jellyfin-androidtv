@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Omnia addition. Copyright (C) 2026 Omnia Stream, LLC. GPL-2.0-or-later (see the licence file at the root of this repository). -->
 <!-- Omnia (D-048): omniastream.com colours (monorepo CLAUDE.md "Visual theme"). -->
 <resources>
     <color name="omnia_maroon_deep">#4E0608</color>

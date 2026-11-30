@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Omnia addition. Copyright (C) 2026 Omnia Stream, LLC. GPL-2.0-or-later (see the licence file at the root of this repository). -->
 <!--
   Omnia additions to the TV app. DRAFT wording: not approved by Omnia yet (monorepo docs/copy/android-app-draft.md).
   Rule: nothing here may mention prices, payments, credit or top-ups, or point to them (Google Play Payments policy).

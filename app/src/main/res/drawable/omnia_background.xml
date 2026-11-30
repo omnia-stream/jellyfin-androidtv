@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Omnia addition. Copyright (C) 2026 Omnia Stream, LLC. GPL-2.0-or-later (see the licence file at the root of this repository). -->
 <!-- Omnia (D-048): the website's background glow, radial-gradient(at 50% 38%, #9C1D1E, #720F12 45%, #4E0608), 16:9. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
