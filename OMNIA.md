@@ -31,7 +31,7 @@ Every file Omnia added, changed or removed compared with upstream's `master`, an
 | `app/src/main/AndroidManifest.xml` | changed | 2026-11-29 |
 | `app/src/main/assets/omnia-fonts/IBMPlexMono-OFL.txt` | added | 2026-11-29 |
 | `app/src/main/assets/omnia-fonts/SourceSerif4-OFL.txt` | added | 2026-11-29 |
-| `app/src/main/java/com/omniastream/api/OmniaApi.kt` | added | 2026-11-29 |
+| `app/src/main/java/com/omniastream/api/OmniaApi.kt` | added | 2026-11-30 |
 | `app/src/main/java/com/omniastream/auth/OmniaSignIn.kt` | added | 2026-11-29 |
 | `app/src/main/java/com/omniastream/auth/TokenStore.kt` | added | 2026-11-29 |
 | `app/src/main/java/com/omniastream/tv/OmniaTv.kt` | added | 2026-11-29 |
