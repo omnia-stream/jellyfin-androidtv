@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import com.omniastream.tv.omniaSignOutItem
 import org.jellyfin.androidtv.R
 import org.jellyfin.androidtv.ui.base.Icon
 import org.jellyfin.androidtv.ui.base.Text
@@ -82,5 +83,8 @@ fun SettingsMainScreen() {
 				modifier = Modifier.focusKey(Routes.ABOUT),
 			)
 		}
+
+		// Omnia (D-048): sign the TV out of Omnia and the member's server in one step.
+		omniaSignOutItem()
 	}
 }

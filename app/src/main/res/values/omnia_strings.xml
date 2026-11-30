@@ -24,4 +24,9 @@
     <string name="omnia_welcome_tv" translatable="false">Welcome to Omnia</string>
     <string name="omnia_code_heading_tv" translatable="false">On your phone or computer, go to %1$s</string>
     <string name="omnia_code_help_tv" translatable="false">Sign in there and enter this code. Approve it only if it matches the code on your TV.</string>
+    <string name="omnia_sign_out_tv" translatable="false">Sign out of Omnia</string>
+    <string name="omnia_sign_out_tv_caption" translatable="false">Signs this TV out of your server and removes it from this TV. You can sign in again with a new code.</string>
+    <string name="omnia_about_version_tv" translatable="false">Omnia app version</string>
+    <string name="omnia_about_source_tv" translatable="false">Source code</string>
+    <string name="omnia_about_source_tv_caption" translatable="false">Omnia for TV is built on Jellyfin for Android TV and is free software under the GNU GPL version 2. Get the source at %1$s</string>
 </resources>

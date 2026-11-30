@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import com.omniastream.tv.omniaAboutItems
 import org.jellyfin.androidtv.BuildConfig
 import org.jellyfin.androidtv.R
 import org.jellyfin.androidtv.ui.base.Icon
@@ -34,6 +35,9 @@ fun SettingsAboutScreen(launchedFromLogin: Boolean = false) {
 				headingContent = { Text(stringResource(R.string.pref_about_title)) },
 			)
 		}
+
+		// Omnia (D-048): Omnia version and the GPL source link first; the upstream lines stay below.
+		omniaAboutItems()
 
 		item {
 			val heading = "Jellyfin app version"
