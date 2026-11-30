@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Omnia (D-048): launcher icon for Android 7 (API 24-25), which has no adaptive icons. The same two vector layers as
+  mipmap-anydpi-v26/app_icon.xml, replacing upstream's Jellyfin PNGs.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/app_icon_background" />
+    <item android:drawable="@drawable/app_icon_foreground" />
+</layer-list>

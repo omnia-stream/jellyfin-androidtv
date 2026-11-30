@@ -6,9 +6,11 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
+import com.omniastream.tv.OmniaTvFonts
 
 object TypographyDefaults {
-	val Default: TextStyle = TextStyle.Default
+	// Omnia (D-048): Source Serif 4 for text and IBM Plex Mono for overlines, as on omniastream.com.
+	val Default: TextStyle = TextStyle.Default.copy(fontFamily = OmniaTvFonts.Serif)
 
 	val ListHeader: TextStyle = Default.copy(
 		fontSize = 15.sp,
@@ -16,6 +18,7 @@ object TypographyDefaults {
 		fontWeight = FontWeight.W700,
 	)
 	val ListOverline: TextStyle = Default.copy(
+		fontFamily = OmniaTvFonts.Mono,
 		fontSize = 10.sp,
 		lineHeight = 12.sp,
 		fontWeight = FontWeight.W600,
