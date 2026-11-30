@@ -103,7 +103,7 @@ fun LazyListScope.omniaAboutItems() {
 		val heading = stringResource(R.string.omnia_about_version_tv)
 		val caption = "Omnia ${BuildConfig.VERSION_NAME} ${BuildConfig.BUILD_TYPE}"
 		ListButton(
-			leadingContent = { Icon(painterResource(R.drawable.ic_jellyfin), contentDescription = null) },
+			leadingContent = { Icon(painterResource(R.drawable.ic_omnia), contentDescription = null) },
 			headingContent = { Text(heading) },
 			captionContent = { Text(caption) },
 			onClick = copyAction(ClipData.newPlainText(heading, caption)),
