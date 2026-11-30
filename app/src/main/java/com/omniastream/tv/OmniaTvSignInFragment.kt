@@ -27,7 +27,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -84,7 +88,19 @@ class OmniaTvSignInFragment : Fragment() {
             val auth = koinInject<AuthenticationRepository>()
             val signIn = remember { OmniaTv.signIn(context, jellyfin, servers, auth) }
             AppBackground()
-            OmniaTvSignInScreen(signIn, OmniaTv.linkHost, onConnectByAddress = ::showServerSelection)
+            val scope = rememberCoroutineScope()
+            OmniaTvSignInScreen(
+                signIn,
+                OmniaTv.linkHost,
+                onConnectByAddress = ::showServerSelection,
+                // Signed in to Omnia but no server on this TV: nothing to end on a server, so revoke and forget the token.
+                onSignOut = {
+                    scope.launch {
+                        OmniaTv.signOut(context.applicationContext)
+                        signIn.reset()
+                    }
+                },
+            )
         }
     }
 
@@ -96,7 +112,7 @@ class OmniaTvSignInFragment : Fragment() {
 }
 
 @Composable
-fun OmniaTvSignInScreen(signIn: OmniaSignIn, linkHost: String, onConnectByAddress: () -> Unit) {
+fun OmniaTvSignInScreen(signIn: OmniaSignIn, linkHost: String, onConnectByAddress: () -> Unit, onSignOut: () -> Unit) {
     val state by signIn.state.collectAsState()
 
     // Still signed in to Omnia (no server yet, or the app restarted): pick that up instead of offering "Sign in" again.
@@ -125,8 +141,13 @@ fun OmniaTvSignInScreen(signIn: OmniaSignIn, linkHost: String, onConnectByAddres
                     State.Starting -> Busy(stringResource(R.string.omnia_starting))
                     is State.ShowCode -> ShowCode(s.userCode, linkHost, signIn::reset)
                     State.ConnectingServer, is State.Done -> Busy(stringResource(R.string.omnia_connecting_server))
-                    State.NoServer -> Problem(stringResource(R.string.omnia_no_server), signIn::start)
-                    is State.Failed -> Problem(stringResource(reasonText(s.reason)), signIn::start)
+                    // Signed in to Omnia without a usable server: the only place on the TV to sign out (Settings needs a server).
+                    State.NoServer -> Problem(stringResource(R.string.omnia_no_server), signIn::start, onSignOut)
+                    is State.Failed -> Problem(
+                        stringResource(reasonText(s.reason)),
+                        signIn::start,
+                        onSignOut.takeIf { s.reason == Reason.PAUSED },
+                    )
                 }
             }
         }
@@ -204,13 +225,23 @@ private fun Busy(text: String) {
 }
 
 @Composable
-private fun Problem(text: String, onRetry: () -> Unit) {
+private fun Problem(text: String, onRetry: () -> Unit, onSignOut: (() -> Unit)? = null) {
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
+    var signingOut by remember { mutableStateOf(false) }
     Text(text, color = Cream, fontSize = 20.sp, lineHeight = 28.sp, fontFamily = OmniaTvFonts.Serif, textAlign = TextAlign.Start,
         modifier = Modifier.semantics { liveRegion = LiveRegionMode.Assertive })
     Spacer(Modifier.height(24.dp))
     Action(stringResource(R.string.omnia_try_again), onRetry, Modifier.focusRequester(focus))
+    if (onSignOut != null) {
+        Spacer(Modifier.height(16.dp))
+        Action(stringResource(R.string.omnia_sign_out_tv), {
+            if (!signingOut) {
+                signingOut = true // one press is enough; the screen returns to the start when done
+                onSignOut()
+            }
+        })
+    }
 }
 
 private fun reasonText(reason: Reason) = when (reason) {
