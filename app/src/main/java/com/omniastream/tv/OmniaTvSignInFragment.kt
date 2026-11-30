@@ -99,6 +99,9 @@ class OmniaTvSignInFragment : Fragment() {
 fun OmniaTvSignInScreen(signIn: OmniaSignIn, linkHost: String, onConnectByAddress: () -> Unit) {
     val state by signIn.state.collectAsState()
 
+    // Still signed in to Omnia (no server yet, or the app restarted): pick that up instead of offering "Sign in" again.
+    LaunchedEffect(Unit) { signIn.resume() }
+
     LaunchedEffect(state) {
         // The TV app's own session observer opens the home screen; here we only reset for next time.
         if (state is State.Done) signIn.reset()
