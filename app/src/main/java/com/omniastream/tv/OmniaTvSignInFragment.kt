@@ -41,7 +41,6 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -133,18 +132,18 @@ fun OmniaTvSignInScreen(signIn: OmniaSignIn, linkHost: String, onConnectByAddres
 
 @Composable
 private fun Heading(text: String) {
-    Text(text, color = Color.White, fontSize = 30.sp, fontFamily = FontFamily.Serif, fontStyle = FontStyle.Italic, fontWeight = FontWeight.SemiBold)
+    Text(text, color = Color.White, fontSize = 30.sp, fontFamily = OmniaTvFonts.Serif, fontStyle = FontStyle.Italic, fontWeight = FontWeight.SemiBold)
 }
 
 @Composable
 private fun Body(text: String, modifier: Modifier = Modifier) {
-    Text(text, color = Cream, fontSize = 20.sp, lineHeight = 28.sp, fontFamily = FontFamily.Serif, modifier = modifier)
+    Text(text, color = Cream, fontSize = 20.sp, lineHeight = 28.sp, fontFamily = OmniaTvFonts.Serif, modifier = modifier)
 }
 
 @Composable
 private fun Action(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Button(onClick = onClick, modifier = modifier) {
-        Text(text.uppercase(), fontFamily = FontFamily.Monospace, letterSpacing = 1.5.sp, fontSize = 16.sp)
+        Text(text.uppercase(), fontFamily = OmniaTvFonts.Mono, letterSpacing = 1.5.sp, fontSize = 16.sp)
     }
 }
 
@@ -172,7 +171,7 @@ private fun ShowCode(code: String, linkHost: String, onCancel: () -> Unit) {
         color = Ink,
         fontSize = 48.sp,
         letterSpacing = 8.sp,
-        fontFamily = FontFamily.Monospace,
+        fontFamily = OmniaTvFonts.Mono,
         fontWeight = FontWeight.SemiBold,
         modifier = Modifier
             .clip(RoundedCornerShape(16.dp))
@@ -187,7 +186,7 @@ private fun ShowCode(code: String, linkHost: String, onCancel: () -> Unit) {
         stringResource(R.string.omnia_waiting),
         color = CreamSoft,
         fontSize = 18.sp,
-        fontFamily = FontFamily.Serif,
+        fontFamily = OmniaTvFonts.Serif,
         modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
     )
     Spacer(Modifier.height(24.dp))
@@ -205,7 +204,7 @@ private fun Busy(text: String) {
 private fun Problem(text: String, onRetry: () -> Unit) {
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
-    Text(text, color = Cream, fontSize = 20.sp, lineHeight = 28.sp, fontFamily = FontFamily.Serif, textAlign = TextAlign.Start,
+    Text(text, color = Cream, fontSize = 20.sp, lineHeight = 28.sp, fontFamily = OmniaTvFonts.Serif, textAlign = TextAlign.Start,
         modifier = Modifier.semantics { liveRegion = LiveRegionMode.Assertive })
     Spacer(Modifier.height(24.dp))
     Action(stringResource(R.string.omnia_try_again), onRetry, Modifier.focusRequester(focus))
