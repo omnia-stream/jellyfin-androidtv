@@ -90,6 +90,10 @@ public class ItemLauncher {
                         navigationRepository.getValue().navigate(Destinations.INSTANCE.collectionBrowser(baseItem));
                         return;
 
+                    case BOOK:
+                        com.omniastream.tv.OmniaTvBooks.INSTANCE.open(context, baseItem);
+                        return;
+
                     case PHOTO:
                         if (adapter instanceof ItemRowAdapter) {
                             navigationRepository.getValue().navigate(Destinations.INSTANCE.photoPlayer(

@@ -130,5 +130,8 @@
             android:windowSoftInputMode="adjustNothing" />
 
         <activity android:name=".ui.playback.ExternalPlayerActivity" />
+        <!-- Omnia book reader (D-071) -->
+        <activity android:name="com.omniastream.reader.ReaderActivity" android:exported="false" />
+        <activity android:name="com.omniastream.reader.PageReaderActivity" android:exported="false" />
     </application>
 </manifest>

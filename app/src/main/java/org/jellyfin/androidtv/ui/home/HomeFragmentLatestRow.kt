@@ -49,7 +49,6 @@ class HomeFragmentLatestRow(
 			CollectionType.PLAYLISTS,
 			CollectionType.LIVETV,
 			CollectionType.BOXSETS,
-			CollectionType.BOOKS,
 		)
 
 		// Maximum amount of items loaded for a row

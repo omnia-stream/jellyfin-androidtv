@@ -160,6 +160,12 @@ dependencies {
 	implementation(libs.androidx.cardview)
 	implementation(libs.androidx.startup)
 	implementation(libs.bundles.androidx.compose)
+
+	// Omnia: book reader (D-071)
+	implementation(libs.androidx.compose.material)
+	implementation(libs.readium.shared)
+	implementation(libs.readium.streamer)
+	implementation(libs.readium.navigator)
 	implementation(libs.accompanist.permissions)
 
 	// Dependency Injection
