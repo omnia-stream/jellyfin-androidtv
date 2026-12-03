@@ -51,6 +51,8 @@ data class ReaderStyle(
             // Changing the font or size needs the book's own styles relaxed; "Original" keeps them.
             publisherStyles = font == ReaderFont.ORIGINAL && textSize == 1.0,
             scroll = scroll,
+            // Omnia: wider side margins on a TV (1.25 = about 5% of a 1080p screen; measured: 1.0 = 80 px, 4.0 = 320 px).
+            pageMargins = 1.25,
         )
     }
 

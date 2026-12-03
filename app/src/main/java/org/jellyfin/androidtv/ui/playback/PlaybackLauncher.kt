@@ -48,6 +48,8 @@ class PlaybackLauncher(
 
 		if (isAudio) {
 			mediaManager.playNow(context, items, itemsPosition, shuffle)
+			// Omnia: audiobook resume and chapter jumps (position is in milliseconds).
+			if (position != null && position > 0) mediaManager.seekWhenPlaying(position.toLong())
 			navigationRepository.navigate(Destinations.nowPlaying)
 		} else {
 			val items = if (shuffle) items.shuffled() else items

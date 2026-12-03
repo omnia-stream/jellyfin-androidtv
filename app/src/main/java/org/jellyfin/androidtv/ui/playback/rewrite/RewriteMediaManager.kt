@@ -6,10 +6,12 @@ import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
 import org.jellyfin.androidtv.integration.dream.visibleInScreensaver
 import org.jellyfin.androidtv.ui.playback.AudioEventListener
 import org.jellyfin.androidtv.ui.playback.MediaManager
@@ -26,6 +28,7 @@ import org.jellyfin.playback.jellyfin.queue.createBaseItemQueueEntry
 import org.jellyfin.sdk.api.client.ApiClient
 import org.jellyfin.sdk.model.api.BaseItemDto
 import org.jellyfin.sdk.model.api.MediaType
+import kotlin.time.Duration.Companion.milliseconds
 
 @Suppress("TooManyFunctions")
 class RewriteMediaManager(
@@ -164,6 +167,15 @@ class RewriteMediaManager(
 		if (filteredItems.isNotEmpty()) {
 			playbackManager.queue.addSupplier(BaseItemQueueSupplier(api, filteredItems, true))
 			playbackManager.state.play()
+		}
+	}
+
+	override fun seekWhenPlaying(positionMs: Long) {
+		if (positionMs <= 0) return
+		ProcessLifecycleOwner.get().lifecycleScope.launch {
+			// Wait (up to 15 s) for the player to start, then jump; a seek before that would be dropped.
+			val started = withTimeoutOrNull(15_000) { playbackManager.state.playState.first { it == PlayState.PLAYING } }
+			if (started != null) playbackManager.state.seek(positionMs.milliseconds)
 		}
 	}
 

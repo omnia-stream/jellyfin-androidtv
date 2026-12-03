@@ -24,6 +24,8 @@ interface MediaManager {
 	fun removeFromAudioQueue(entry: QueueEntry)
 	val isPlayingAudio: Boolean
 	fun playNow(context: Context, items: List<BaseItemDto>, position: Int, shuffle: Boolean)
+	/** Omnia: after playNow, jump to this position once playback has started (audiobook resume and chapters). */
+	fun seekWhenPlaying(positionMs: Long)
 	fun playFrom(entry: QueueEntry): Boolean
 	fun shuffleAudioQueue()
 	fun hasNextAudioItem(): Boolean

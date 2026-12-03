@@ -202,6 +202,10 @@ private fun BaseRowItem.getDisplayConfig(imageType: ImageType, uniformAspect: Bo
 				iconRes = R.drawable.ic_photo
 			)
 
+			BaseItemKind.BOOK, BaseItemKind.AUDIO_BOOK -> base.copy(
+				iconRes = R.drawable.ic_book,
+			)
+
 			BaseItemKind.PHOTO_ALBUM, BaseItemKind.PLAYLIST -> base.copy(
 				iconRes = R.drawable.ic_folder
 			)

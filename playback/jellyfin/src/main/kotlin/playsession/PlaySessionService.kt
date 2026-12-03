@@ -16,6 +16,10 @@ import org.jellyfin.playback.core.queue.queue
 import org.jellyfin.playback.jellyfin.queue.baseItem
 import org.jellyfin.sdk.api.client.ApiClient
 import org.jellyfin.sdk.api.client.extensions.playStateApi
+import org.jellyfin.sdk.api.client.extensions.itemsApi
+import org.jellyfin.sdk.model.api.BaseItemDto
+import org.jellyfin.sdk.model.api.BaseItemKind
+import org.jellyfin.sdk.model.api.UpdateUserItemDataDto
 import org.jellyfin.sdk.model.api.PlayMethod
 import org.jellyfin.sdk.model.api.PlaybackOrder
 import org.jellyfin.sdk.model.api.PlaybackProgressInfo
@@ -70,6 +74,25 @@ class PlaySessionService(
 		if (lastReportedStream !== stream || lastReportedPlayState != PlayState.PLAYING) return
 		lastReportedPlayState = PlayState.PAUSED
 		sendStreamUpdate(stream, position, paused = true)
+		stream.queueEntry.baseItem?.let { saveBookPosition(it, position) }
+	}
+
+	/**
+	 * Omnia: the server keeps no resume place for audiobooks from the playback reports alone (checked on Jellyfin 12.4.0,
+	 * 2026-12-03), so write it as the book readers do: PlaybackPositionTicks on the member's item data.
+	 * Near the end (98%) the book counts as finished and starts over next time.
+	 */
+	private suspend fun saveBookPosition(item: BaseItemDto, position: Duration) {
+		if (item.type != BaseItemKind.AUDIO_BOOK) return
+		val total = item.runTimeTicks ?: 0L
+		val ticks = position.inWholeTicks
+		val finished = total > 0 && ticks >= total * 98 / 100
+		runCatching {
+			api.itemsApi.updateItemUserData(
+				itemId = item.id,
+				data = UpdateUserItemDataDto(playbackPositionTicks = if (finished) 0L else ticks, played = if (finished) true else null),
+			)
+		}.onFailure { error -> Timber.w(error, "Failed to save audiobook position") }
 	}
 
 	private val MediaConversionMethod.playMethod
@@ -189,5 +212,6 @@ class PlaySessionService(
 				)
 			)
 		}.onFailure { error -> Timber.w(error, "Failed to send playback stop event") }
+		saveBookPosition(item, position)
 	}
 }

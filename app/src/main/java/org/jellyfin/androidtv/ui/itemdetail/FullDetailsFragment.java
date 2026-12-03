@@ -348,7 +348,9 @@ public class FullDetailsFragment extends Fragment implements RecordingIndicatorV
             BaseItemKind.TRAILER,
             BaseItemKind.MUSIC_ARTIST,
             BaseItemKind.PERSON,
-            BaseItemKind.MUSIC_VIDEO
+            BaseItemKind.MUSIC_VIDEO,
+            // Omnia: audiobooks get Resume/Play buttons too.
+            BaseItemKind.AUDIO_BOOK
     };
 
     private static List<BaseItemKind> buttonTypeList = Arrays.asList(buttonTypes);
@@ -560,6 +562,15 @@ public class FullDetailsFragment extends Fragment implements RecordingIndicatorV
                 ItemRowAdapter similarMoviesAdapter = new ItemRowAdapter(requireContext(), BrowsingUtils.createSimilarItemsRequest(mBaseItem.getId()), QueryType.SimilarMovies, new CardPresenter(), adapter);
                 addItemRow(adapter, similarMoviesAdapter, 5, getString(R.string.lbl_more_like_this));
 
+                addInfoRows(adapter);
+                break;
+            case AUDIO_BOOK:
+                // Omnia: chapters row for audiobooks (M4B chapter markers); selecting one plays from there.
+                if (mBaseItem.getChapters() != null && !mBaseItem.getChapters().isEmpty()) {
+                    List<ChapterItemInfo> bookChapters = BaseItemExtensionsKt.buildChapterItems(mBaseItem);
+                    ItemRowAdapter bookChapterAdapter = new ItemRowAdapter(requireContext(), bookChapters, new CardPresenter(true, 120), adapter);
+                    addItemRow(adapter, bookChapterAdapter, 0, getString(R.string.lbl_chapters));
+                }
                 addInfoRows(adapter);
                 break;
             case TRAILER:
