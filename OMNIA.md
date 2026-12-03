@@ -52,7 +52,12 @@ Every file Omnia added, changed or removed compared with upstream's `master`, an
 | `app/src/main/java/org/jellyfin/androidtv/ui/base/colorScheme.kt` | changed | 2026-11-29 |
 | `app/src/main/java/org/jellyfin/androidtv/ui/base/typography.kt` | changed | 2026-11-29 |
 | `app/src/main/java/org/jellyfin/androidtv/ui/home/HomeFragmentLatestRow.kt` | changed | 2026-12-03 |
+| `app/src/main/java/org/jellyfin/androidtv/ui/itemdetail/FullDetailsFragment.java` | changed | 2026-12-03 |
 | `app/src/main/java/org/jellyfin/androidtv/ui/itemhandling/ItemLauncher.java` | changed | 2026-12-03 |
+| `app/src/main/java/org/jellyfin/androidtv/ui/playback/MediaManager.kt` | changed | 2026-12-03 |
+| `app/src/main/java/org/jellyfin/androidtv/ui/playback/PlaybackLauncher.kt` | changed | 2026-12-03 |
+| `app/src/main/java/org/jellyfin/androidtv/ui/playback/rewrite/RewriteMediaManager.kt` | changed | 2026-12-03 |
+| `app/src/main/java/org/jellyfin/androidtv/ui/presentation/CardPresenter.kt` | changed | 2026-12-03 |
 | `app/src/main/java/org/jellyfin/androidtv/ui/settings/screen/SettingsMainScreen.kt` | changed | 2026-11-29 |
 | `app/src/main/java/org/jellyfin/androidtv/ui/settings/screen/about/SettingsAboutScreen.kt` | changed | 2026-11-29 |
 | `app/src/main/java/org/jellyfin/androidtv/ui/startup/StartupActivity.kt` | changed | 2026-11-29 |
@@ -63,6 +68,7 @@ Every file Omnia added, changed or removed compared with upstream's `master`, an
 | `app/src/main/res/drawable/app_icon_foreground.xml` | changed | 2026-11-29 |
 | `app/src/main/res/drawable/app_icon_foreground_monochrome.xml` | changed | 2026-11-29 |
 | `app/src/main/res/drawable/app_logo.xml` | changed | 2026-11-29 |
+| `app/src/main/res/drawable/ic_book.xml` | added | 2026-12-03 |
 | `app/src/main/res/drawable/ic_omnia.xml` | added | 2026-11-29 |
 | `app/src/main/res/drawable/omnia_background.xml` | added | 2026-11-29 |
 | `app/src/main/res/font/ibm_plex_mono_medium.ttf` | added | 2026-11-29 |
@@ -87,6 +93,7 @@ Every file Omnia added, changed or removed compared with upstream's `master`, an
 | `app/src/main/res/values/strings.xml` | changed | 2026-11-29 |
 | `app/src/main/res/values/theme_jellyfin.xml` | changed | 2026-11-29 |
 | `gradle/libs.versions.toml` | changed | 2026-12-03 |
+| `playback/jellyfin/src/main/kotlin/playsession/PlaySessionService.kt` | changed | 2026-12-03 |
 <!-- changes:end -->
 
 ## Omnia's name and logo
