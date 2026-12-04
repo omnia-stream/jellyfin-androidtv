@@ -60,7 +60,8 @@ fun UserCard(
 	// Mix button background with input foreground because we display text beneath the profile picture on a transparent background similar
 	// to the input text
 	val color = when {
-		focused -> JellyfinTheme.colorScheme.buttonFocused to JellyfinTheme.colorScheme.onInputFocused
+		// Omnia: the name sits on the maroon background, so it stays cream when focused (upstream's dark focus text was unreadable).
+		focused -> JellyfinTheme.colorScheme.buttonFocused to JellyfinTheme.colorScheme.onInput
 		else -> JellyfinTheme.colorScheme.button to JellyfinTheme.colorScheme.onInput
 	}
 	val scale by animateFloatAsState(if (focused) 1.1f else 1f, label = "UserCardFocusScale")
