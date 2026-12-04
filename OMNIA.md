@@ -51,6 +51,7 @@ Every file Omnia added, changed or removed compared with upstream's `master`, an
 | `app/src/main/java/org/jellyfin/androidtv/data/repository/UserViewsRepository.kt` | changed | 2026-12-03 |
 | `app/src/main/java/org/jellyfin/androidtv/ui/base/colorScheme.kt` | changed | 2026-11-29 |
 | `app/src/main/java/org/jellyfin/androidtv/ui/base/typography.kt` | changed | 2026-11-29 |
+| `app/src/main/java/org/jellyfin/androidtv/ui/card/UserCardView.kt` | changed | 2026-12-04 |
 | `app/src/main/java/org/jellyfin/androidtv/ui/home/HomeFragmentLatestRow.kt` | changed | 2026-12-03 |
 | `app/src/main/java/org/jellyfin/androidtv/ui/itemdetail/FullDetailsFragment.java` | changed | 2026-12-03 |
 | `app/src/main/java/org/jellyfin/androidtv/ui/itemhandling/ItemLauncher.java` | changed | 2026-12-03 |
